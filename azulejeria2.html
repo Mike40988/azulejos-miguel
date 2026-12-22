@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miguel - Azulejero Profesional</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1ebe5d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animaciones Keyframes */
+    @keyframes tileMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* Header con fondo de azulejos en movimiento */
+    header {
+      position: relative;
+      background-color: var(--primary);
+      background-image: 
+        linear-gradient(rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.90)),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      animation: tileMove 10s linear infinite;
+      color: #ffffff;
+      text-align: center;
+      padding: 80px 20px 90px;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    }
+
+    .badge-hero {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    header h1 span {
+      color: #fbbf24;
+    }
+
+    header p {
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+      animation: fadeUp 1.1s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .hero-btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.35);
+    }
+
+    .hero-btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1000px;
+      margin: -35px auto 50px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 54px 0 28px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Tarjetas de precios */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid var(--secondary);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    .card.destacada {
+      border-top-color: var(--accent);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%);
+    }
+
+    .card.destacada::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      transform: skewX(-25deg);
+      animation: shimmer 4s infinite;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      background-color: #e0e7ff;
+      color: var(--secondary);
+    }
+
+    .card.destacada .badge {
+      background-color: var(--accent-light);
+      color: #b45309;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+
+    .precio {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .precio:last-child {
+      border-bottom: none;
+    }
+
+    .precio span {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .precio strong {
+      color: var(--primary);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    /* Tarjetas de trabajos especiales (Baños, Escaleras, Cocinas) */
+    .special-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .special-card {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      border-bottom: 4px solid #0f172a;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+
+    .special-card:hover {
+      transform: translateY(-8px);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12);
+    }
+
+    .special-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .special-card:hover .special-icon {
+      transform: scale(1.18) rotate(-4deg);
+    }
+
+    .special-card h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .galeria figure {
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .galeria img,
+    .galeria video {
+      display: block;
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: var(--primary);
+    }
+
+    .galeria figcaption {
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .special-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .price-tag-custom {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .btn-mini-wa {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-mini-wa:hover {
+      background: var(--whatsapp-dark);
+      transform: scale(1.04);
+    }
+
+    /* Botón de WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+      animation: pulse-ring 2.2s infinite;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+      transform: scale(1.05);
+    }
+
+    /* Sección de contacto */
+    .contacto {
+      margin-top: 40px;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 40px 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .contacto h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .contacto p {
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--whatsapp);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 28px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      z-index: 100;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12);
+    }
+
+    /* Efecto Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px 20px 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-hero">Calidad y precisión en cada pieza</div>
+    <h1>Hola, soy <span>Miguel</span></h1>
+    <p>Un azulejero profesional. Acabados limpios, nivelación exacta y trato directo.</p>
+    <div class="hero-actions">
+      <a href="#precios" class="hero-btn">Ver lista de precios</a>
+      <a
+        href="https://wa.me/523324956162?text=Hola%20Miguel,%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20una%20cotizaci%C3%B3n."
+        class="hero-btn hero-btn-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer">
+        WhatsApp: 3324956162
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tarjetas de precios por m² -->
+    <div id="precios" class="cards">
+      <div class="card reveal">
+        <span class="badge">No rectificado</span>
+        <h3>Formato de 40 cm para abajo</h3>
+        <div class="precio">
+          <span>Colocación (m²)</span>
+          <strong>$160</strong>
+        </div>
+        <div class="precio">
+          <span>Zoclo (ml)</span>
+          <strong>$80</strong>
+        </div>
+      </div>
+
+      <div class="card reveal" style="transition-delay: 0.12s;">
+        <span class="badge">No rectificado</span>
+        <h3>Formato de 50 a 60 cm</h3>
+        <div class="precio">
+          <span>Colocación (m²)</span>
+          <strong>$185</strong>
+        </div>
+        <div class="precio">
+          <span>Zoclo (ml)</span>
+          <strong>$90</strong>
+        </div>
+      </div>
+
+      <div class="card destacada reveal" style="transition-delay: 0.24s;">
+        <span class="badge">Rectificado ★</span>
+        <h3>Formato 120 × 60 cm</h3>
+        <div class="precio">
+          <span>Colocación (m²)</span>
+          <strong>$300</strong>
+        </div>
+        <div class="precio">
+          <span>Zoclo (ml)</span>
+          <strong>$100</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de trabajos especiales -->
+    <div class="section-title reveal">
+      <h2>Trabajos Especiales</h2>
+      <p>Solicita una cotización para estos trabajos y servicios</p>
+    </div>
+
+    <div class="special-cards">
+      <div class="special-card reveal">
+        <div class="special-icon">🚿</div>
+        <h3>Baños</h3>
+        <p>Recubrimiento de muros, pisos, regaderas, nichos y desniveles para coladera.</p>
+        <div class="price-tag-custom">Precio diferente (a cotizar)</div>
+        <br>
+        <a 
+          class="btn-mini-wa" 
+          href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20cotizar%20un%20trabajo%20de%20azulejo%20para%20ba%C3%B1o." 
+          target="_blank" 
+          rel="noopener noreferrer">
+          Cotizar baño
+        </a>
+      </div>
+
+      <div class="special-card reveal" style="transition-delay: 0.12s;">
+        <div class="special-icon">🪜</div>
+        <h3>Escaleras</h3>
+        <p>Colocación precisa en huellas, peraltes, descansos y cortes en escuadra o 45°.</p>
+        <div class="price-tag-custom">Precio diferente (a cotizar)</div>
+        <br>
+        <a 
+          class="btn-mini-wa" 
+          href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20cotizar%20un%20trabajo%20de%20azulejo%20para%20escaleras." 
+          target="_blank" 
+          rel="noopener noreferrer">
+          Cotizar escaleras
+        </a>
+      </div>
+
+      <div class="special-card reveal" style="transition-delay: 0.24s;">
+        <div class="special-icon">🍳</div>
+        <h3>Cocinas</h3>
+        <p>Instalación en pisos, barras, cubiertas y salpicaderos con acabados detallados.</p>
+        <div class="price-tag-custom">Precio diferente (a cotizar)</div>
+        <br>
+        <a 
+          class="btn-mini-wa" 
+          href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20cotizar%20un%20trabajo%20de%20azulejo%20para%20cocina." 
+          target="_blank" 
+          rel="noopener noreferrer">
+          Cotizar cocina
+        </a>
+      </div>
+
+    </div>
+
+    <div class="section-title reveal">
+      <h2>Algunos de mis trabajos</h2>
+      <p>Ejemplos de instalaciones realizadas</p>
+    </div>
+
+    <div class="galeria">
+      <figure class="reveal">
+        <img src="fotos/bano-detalle.jpeg" alt="Detalle de azulejo decorativo instalado en baño" loading="lazy">
+        <figcaption>Detalle de azulejo decorativo</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="fotos/bano-completo.jpeg" alt="Baño terminado con azulejo decorativo" loading="lazy">
+        <figcaption>Baño terminado</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video controls playsinline preload="metadata" aria-label="Video de trabajo de azulejería 1">
+          <source src="fotos/trabajo-1.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+        <figcaption>Video de trabajo 1</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video controls playsinline preload="metadata" aria-label="Video de trabajo de azulejería 2">
+          <source src="fotos/trabajo-2.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+        <figcaption>Video de trabajo 2</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video controls playsinline preload="metadata" aria-label="Video de trabajo de azulejería 3">
+          <source src="fotos/trabajo-3.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+        <figcaption>Video de trabajo 3</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video controls playsinline preload="metadata" aria-label="Video de trabajo de azulejería 4">
+          <source src="fotos/trabajo-4.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+        <figcaption>Video de trabajo 4</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-title reveal">
+      <h2>Otros servicios</h2>
+      <p>También puedo ayudarte con estos trabajos</p>
+    </div>
+
+    <div class="special-cards">
+      <div class="special-card reveal">
+        <div class="special-icon">🔧</div>
+        <h3>Fontanería</h3>
+        <p>Instalación y reparación de tuberías, llaves, conexiones y desagües.</p>
+        <div class="price-tag-custom">Precio diferente (a cotizar)</div>
+        <br>
+        <a
+          class="btn-mini-wa"
+          href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20cotizar%20un%20trabajo%20de%20fontaner%C3%ADa."
+          target="_blank"
+          rel="noopener noreferrer">
+          Cotizar fontanería
+        </a>
+      </div>
+
+      <div class="special-card reveal">
+        <div class="special-icon">⚡</div>
+        <h3>Electricidad</h3>
+        <p>Instalaciones, contactos, apagadores y reparaciones eléctricas.</p>
+        <div class="price-tag-custom">Precio diferente (a cotizar)</div>
+        <br>
+        <a
+          class="btn-mini-wa"
+          href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20cotizar%20un%20trabajo%20de%20electricidad."
+          target="_blank"
+          rel="noopener noreferrer">
+          Cotizar electricidad
+        </a>
+      </div>
+
+      <div class="special-card reveal">
+        <div class="special-icon">🏠</div>
+        <h3>Impermeabilización</h3>
+        <p>Protección de techos y superficies contra filtraciones y humedad.</p>
+        <div class="price-tag-custom">Precio diferente (a cotizar)</div>
+        <br>
+        <a
+          class="btn-mini-wa"
+          href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20cotizar%20un%20trabajo%20de%20impermeabilizaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer">
+          Cotizar impermeabilización
+        </a>
+      </div>
+    </div>
+
+    <!-- Contacto directo -->
+    <div class="contacto reveal">
+      <h2>¿Listo para renovar tu espacio?</h2>
+      <p>Mándame un mensaje directo y agendamos tu cotización sin compromiso.</p>
+      <a 
+        class="btn-whatsapp" 
+        href="https://wa.me/523324956162?text=Hola%20Miguel,%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20una%20cotizaci%C3%B3n%20de%20azulejo." 
+        target="_blank" 
+        rel="noopener noreferrer">
+        WhatsApp: 3324956162
+      </a>
+    </div>
+  </main>
+
+  <!-- Botón flotante -->
+  <a 
+    class="wa-float" 
+    href="https://wa.me/523324956162?text=Hola%20Miguel,%20me%20interesa%20una%20cotizaci%C3%B3n." 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    title="Escríbeme por WhatsApp">
+    💬
+  </a>
+
+  <footer>
+    Miguel — Servicio profesional de colocación de azulejo
+  </footer>
+
+  <script>
+    // Animación de aparición al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  </script>
+
+</body>
+</html>
